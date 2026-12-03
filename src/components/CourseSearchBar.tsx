@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, ChevronDown, User, BookOpen } from "lucide-react";
 import { COURSE_MENU_DATA } from "@/constants/courseCategories";
@@ -12,7 +12,7 @@ interface CourseSearchBarProps {
   initialKeyword?: string;
 }
 
-export default function CourseSearchBar({
+function CourseSearchBarInner({
   initialCategory = "all",
   initialArea = "all",
   initialQueryType = "course",
@@ -154,5 +154,17 @@ export default function CourseSearchBar({
         </button>
       </div>
     </form>
+  );
+}
+
+export default function CourseSearchBar(props: CourseSearchBarProps) {
+  return (
+    <Suspense
+      fallback={
+        <div className="mb-6 h-[56px] w-full rounded-2xl bg-white border border-zinc-200/80 animate-pulse" />
+      }
+    >
+      <CourseSearchBarInner {...props} />
+    </Suspense>
   );
 }
